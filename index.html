@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>埼玉大学男子ラクロス部 選手一覧</title>
+  <style>
+    :root {
+      --team-green: #1e7d43;
+      --team-gray: #f0f0f0;
+    }
+
+    body {
+      font-family: sans-serif;
+      background: var(--team-gray);
+      padding: 20px;
+      margin: 0;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    header img {
+      width: 100px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      color: var(--team-green);
+      margin: 0;
+    }
+
+    .player-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      justify-content: center;
+    }
+
+    .player-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      cursor: pointer;
+      text-align: center;
+      padding: 20px;
+      transition: 0.3s;
+    }
+
+    .player-card img {
+  width: 200px;
+  height: 200px;
+  border-radius: 12px; /* 正方形に角丸 */
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+    .player-name {
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--team-green);
+    }
+
+    .player-meta {
+      font-size: 16px;
+      color: #555;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+    }
+
+ .modal-content {
+  background: white;
+  width: 90%;
+  max-width: 420px;
+  margin: 80px auto;
+  padding: 20px;
+  border-radius: 12px;
+  position: relative;
+  text-align: center;
+  font-size: 14px; 
+ }
+.modal-content h2 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.modal-content p {
+  font-size: 14px;
+  line-height: 1.0;
+  margin: 4px 0;
+}    
+
+    .modal-photo {
+  width: 200px;
+  height: 200px;
+  border-radius: 12px;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+    .close-btn {
+      position: absolute;
+      top: 10px; right: 15px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    @media screen and (max-width: 768px) {
+      .player-list {
+        grid-template-columns: repeat(auto-fit, minmax(45%, 1fr));
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      .player-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="roster-rogo.png" alt="チームロゴ">
+    <h1>埼玉大学男子ラクロス部 選手一覧</h1>
+  </header>
+
+  <div class="player-list">
+    <!-- ▼ 選手カード1 -->
+    <div class="player-card" onclick="openModal(
+      '小林遼平', '#0', '4年', 'DF', '埼玉県熊谷西高校', '野球、陸上', '1人1人が心に熱いものを持っているところ', 'BEAM','堅実なグラボ','roster0.jpg')">
+      <img src="roster0.jpg" alt="山田の写真">
+      <div class="player-name">小林遼平(こばやしりょうへい)</div>
+      <div class="player-meta">背番号：#0<br>学年：4年</div>
+    </div>
+     <!-- ▼ 選手カード2 -->
+    <div class="player-card" onclick="openModal(
+      '大森夏生', '#1', '3年', 'AT', '富山県魚津高校', 'バレー、バスケ、陸上', 'みんな優しい', '一枚岩','スピード','roster1.jpg')">
+      <img src="roster1.jpg" alt="山田の写真">
+      <div class="player-name">大森夏生(おおもりなつき)</div>
+      <div class="player-meta">背番号：#1<br>学年：3年</div>
+    </div>
+<!-- ▼ 選手カード3 -->
+    <div class="player-card" onclick="openModal(
+      '田村翔太朗', '#2', '4年', 'MD', '埼玉県春日部共栄高校', '野球', '人数少ない分、全員で全力なところ', '全員ラクロス！！','魂のショット','roster2.jpg')">
+      <img src="roster2.jpg" alt="山田の写真">
+      <div class="player-name">田村翔太朗(たむらしょうたろう)</div>
+      <div class="player-meta">背番号：#2<br>学年：4年</div>
+    </div>
+<!-- ▼ 選手カード4 -->
+    <div class="player-card" onclick="openModal(
+      '斉藤孝祐', '#5', '3年', 'AT', '北海道旭川北高校', 'サッカー', '上下関係なく仲良いところ', 'BEAM','全力ライド','roster5.jpg')">
+      <img src="roster5.jpg" alt="山田の写真">
+      <div class="player-name">斉藤孝祐(さいとうこうすけ)</div>
+      <div class="player-meta">背番号：#5<br>学年：3年</div>
+    </div>
+<!-- ▼ 選手カード5 -->
+    <div class="player-card" onclick="openModal(
+      '水口大誠', '#7', '1年', '', '愛知県瑞陵高校', '野球', '雰囲気の良さ', '神ブロたち','ダッチからのランシュー','roster7.jpg')">
+      <img src="roster7.jpg" alt="山田の写真">
+      <div class="player-name">水口大誠(みずぐちたいせい)</div>
+      <div class="player-meta">背番号：#7<br>学年：1年</div>
+    </div>
+<!-- ▼ 選手カード6 -->
+    <div class="player-card" onclick="openModal(
+      '石川和宗', '#8', '4年', 'FO/SSDM', '群馬県高崎高校', '陸上', '仲がいいとこ、底力があるとこ', 'beam','手元の強さ、ボールを奪い合う激しさ','roster8.jpg')">
+      <img src="roster8.jpg" alt="山田の写真">
+      <div class="player-name">石川和宗(いしかわかずむね)</div>
+      <div class="player-meta">背番号：#8<br>学年：4年</div>
+    </div>
+<!-- ▼ 選手カード7 -->
+    <div class="player-card" onclick="openModal(
+      '石垣征剛', '#9', '4年', 'SSDM', '栃木県小山高校', '陸上', '面白い人が多い', '騒がしいチーム','グラボ','roster9.jpg')">
+      <img src="roster9.jpg" alt="山田の写真">
+      <div class="player-name">石垣征剛(いしがきせいごう)</div>
+      <div class="player-meta">背番号：#9<br>学年：4年</div>
+    </div>
+<!-- ▼ 選手カード８ -->
+    <div class="player-card" onclick="openModal(
+      '竹澤柊', '#11', '4年', 'AT', '長野県伊那北高校', '野球、卓球', 'みんな優しい', 'もうすぐ爆発する','クリースのショット','roster11.jpg')">
+      <img src="roster11.jpg" alt="山田の写真">
+      <div class="player-name">竹澤柊(たけざわしゅう)</div>
+      <div class="player-meta">背番号：#11<br>学年：4年</div>
+    </div>
+
+ <!-- ▼ 選手カード9 -->
+    <div class="player-card" onclick="openModal(
+      '白倉拓人', '#12', '1年', '', '宮城県仙台第三高校', 'ハンドボール', '熱い人がたくさんいるところ', '祭','対人DF','roster12.jpg')">
+      <img src="roster12.jpg" alt="山田の写真">
+      <div class="player-name">白倉拓人(しらくらたくと)</div>
+      <div class="player-meta">背番号：#12<br>学年：1年</div>
+    </div>
+ <!-- ▼ 選手カード10 -->
+    <div class="player-card" onclick="openModal(
+      '小林幸貴', '#14', '4年', 'LMF', '北海道札幌光星高校', '剣道', '居心地が良い', '臭いヤツらの集まり、ひろさと組','目にも止まらぬ神速ショット。そして、観客を虜にする洗練されたグラボ','roster14.jpg')">
+      <img src="roster14.jpg" alt="山田の写真">
+      <div class="player-name">小林幸貴(こばやしこうき)</div>
+      <div class="player-meta">背番号：#14<br>学年：4年</div>
+    </div>
+ <!-- ▼ 選手カード11 -->
+    <div class="player-card" onclick="openModal(
+      '浅野大地', '#16', '1年', '', '東京都開成高校', 'サッカー', 'みんな元気なところ', 'ハッピーなチーム','存在感','roster16.jpg')">
+      <img src="roster16.jpg" alt="山田の写真">
+      <div class="player-name">浅野大地(あさのだいち)</div>
+      <div class="player-meta">背番号：#16<br>学年：1年</div>
+    </div>
+ <!-- ▼ 選手カード12 -->
+    <div class="player-card" onclick="openModal(
+      '工藤凌太朗', '#19', '4年', 'DF', '埼玉県川越東高校', '野球、ソフトボール', '個性豊かなところ', 'BEAM','コーチング、ブレイク対応','roster19.jpg')">
+      <img src="roster19.jpg" alt="山田の写真">
+      <div class="player-name">工藤凌太朗(くどうりょうたろう)</div>
+      <div class="player-meta">背番号：#19<br>学年：4年</div>
+    </div>
+ <!-- ▼ 選手カード13 -->
+    <div class="player-card" onclick="openModal(
+      '島倉正弥', '#20', '3年', 'SSDM', '新潟県長岡高校', 'サッカー', '愛', 'Super','ハイパーブレイク','roster20.jpg')">
+      <img src="roster20.jpg" alt="山田の写真">
+      <div class="player-name">島倉正弥(しまくらまさや)</div>
+      <div class="player-meta">背番号：#20<br>学年：3年</div>
+    </div>
+ <!-- ▼ 選手カード14 -->
+    <div class="player-card" onclick="openModal(
+      '小松連音馬', '#21', '3年', 'MD', '岩手県宮古高校', 'サッカー', '"みんなが仲良いところ、主将が1番ふざけてるところ"', '秀','ダッジ、パス','roster21.jpg')">
+      <img src="roster21.jpg" alt="山田の写真">
+      <div class="player-name">小松連音馬(こまつれおま)</div>
+      <div class="player-meta">背番号：#21<br>学年：3年</div>
+    </div>
+ <!-- ▼ 選手カード15 -->
+    <div class="player-card" onclick="openModal(
+      '宮口翔伍', '#26', '3年', 'DF', '広島県府中高校', 'バレー', 'いろんな個性があってでこぼなところ', 'BEAM','コーチング、グラボ、1on1','roster26.jpg')">
+      <img src="roster26.jpg" alt="山田の写真">
+      <div class="player-name">宮口翔伍(みやぐちしょうご)</div>
+      <div class="player-meta">背番号：#26<br>学年：3年</div>
+    </div>
+ <!-- ▼ 選手カード16 -->
+    <div class="player-card" onclick="openModal(
+      '大野昴', '#33', '2年', 'DF', '埼玉県開智高校', 'テニス、陸上', 'やり切るときの熱意', 'パッション','リーグ戦初出場の姿','roster33.jpg')">
+      <img src="roster33.jpg" alt="山田の写真">
+      <div class="player-name">大野昴(おおのすばる)</div>
+      <div class="player-meta">背番号：#33<br>学年：2年</div>
+    </div>
+ <!-- ▼ 選手カード17 -->
+    <div class="player-card" onclick="openModal(
+      '櫻井芳', '#34', '4年', 'G', '静岡県焼津中央高校', 'サッカー', '個性豊かで、部員同士の距離感が近い', '反撃','埼大の壁こと櫻井芳です。壁かと思われるくらい失点数抑えられるように粘り強く守ります。','roster34.jpg')">
+      <img src="roster34.jpg" alt="山田の写真">
+      <div class="player-name">櫻井芳(さくらいかおる)</div>
+      <div class="player-meta">背番号：#34<br>学年：4年</div>
+    </div>
+ <!-- ▼ 選手カード18 -->
+    <div class="player-card" onclick="openModal(
+      '大竹快', '#39', '4年', 'MD', '埼玉県大宮開成高校', 'なし', '人の良さ、我の強さ', '一味同心','グラボ、カバー','roster39.jpg')">
+      <img src="roster39.jpg" alt="山田の写真">
+      <div class="player-name">大竹快(おおたけかい)</div>
+      <div class="player-meta">背番号：#39<br>学年：4年</div>
+    </div>
+ <!-- ▼ 選手カード19 -->
+    <div class="player-card" onclick="openModal(
+      '辻啓智', '#44', '4年', 'MD', '北海道旭川北高校', 'ラグビー、サッカー', '団結力', '魂','ディフェンスを切り裂くダッチ、ランシュー','roster44.jpg')">
+      <img src="roster44.jpg" alt="山田の写真">
+      <div class="player-name">辻啓智(つじひろさと)</div>
+      <div class="player-meta">背番号：#44<br>学年：4年</div>
+    </div>
+ <!-- ▼ 選手カード20 -->
+    <div class="player-card" onclick="openModal(
+      '中舘稜太', '#48', '4年', 'G', '埼玉県川越東高校', 'ソフトボール', '個性を認め合っているところ、仲間のために頑張れる人がたくさんいるところ！！', '炭！','ビッグセーブみとってください！！人一倍うるさくいきます！！','roster48.jpg')">
+      <img src="roster48.jpg" alt="山田の写真">
+      <div class="player-name">中舘稜太(なかだてりょうた)</div>
+      <div class="player-meta">背番号：#48<br>学年：4年</div>
+    </div>
+ <!-- ▼ 選手カード21 -->
+    <div class="player-card" onclick="openModal(
+      '堀口智史', '#55', '3年', 'FO/SSDM', '埼玉県春日部高校', 'サッカー、ラグビー', '全員が仲間を好きなところ', '信頼','FOとSSDMでの粘り','roster55.jpg')">
+      <img src="roster55.jpg" alt="山田の写真">
+      <div class="player-name">堀口智史(ほりぐちさとし)</div>
+      <div class="player-meta">背番号：#55<br>学年：3年</div>
+    </div>
+ <!-- ▼ 選手カード22 -->
+    <div class="player-card" onclick="openModal(
+      '蛭田優也', '#88', '2年', 'MD', '茨城県水戸桜ノ牧高校', 'サッカー', '確かな実力に根ざした仲の良さがあるところ', '確変','2年生ならではのフレッシュなプレー','roster88.jpg')">
+      <img src="roster88.jpg" alt="山田の写真">
+      <div class="player-name">蛭田優也(ひるたゆうや)</div>
+      <div class="player-meta">背番号：#88<br>学年：2年</div>
+    </div>
+ <!-- ▼ 選手カード23 -->
+    <div class="player-card" onclick="openModal(
+      '宮﨑稜大郎', '#99', '1年', '', '埼玉県昌平高校', 'ソフトテニス', '一人一人がまっすぐなところ', '宝','アグレッシブなプレー、ショットスピード','roster99.jpg')">
+      <img src="roster99.jpg" alt="山田の写真">
+      <div class="player-name">宮﨑稜大郎(みやざきりょうたろう)</div>
+      <div class="player-meta">背番号：#99<br>学年：1年</div>
+    </div>
+ <!-- ▼ 選手カード24 -->
+    <div class="player-card" onclick="openModal(
+      '髙橋咲', '', '4年', 'MG/TR', '福島県福島高校', '剣道', '仲間想いな人が多いところ', '躍進','選手を鼓舞する声出しとオフサイドにさせないフライ管理頑張ります！','rostersaki.jpg')">
+      <img src="rostersaki.jpg" alt="山田の写真">
+      <div class="player-name">髙橋咲(たかはしさき)</div>
+      <div class="player-meta">背番号：<br>学年：4年</div>
+    </div>
+ <!-- ▼ 選手カード25 -->
+    <div class="player-card" onclick="openModal(
+      '中村雅', '', '4年', 'MG/AS', '千葉県市原中央高校', 'バドミントン', '誰でも仲間に入れるところ、境目がはっきりしすぎていないところ', '良くも悪くも「個」','スコアをとる姿','rostermiyabi.jpg')">
+      <img src="rostermiyabi.jpg" alt="山田の写真">
+      <div class="player-name">中村雅(なかむらみやび)</div>
+      <div class="player-meta">背番号：<br>学年：4年</div>
+    </div>
+<!-- ▼ 選手カード26 -->
+    <div class="player-card" onclick="openModal(
+      '安住茉優', '', '3年', 'MG/AS', '北海道室蘭栄高校', 'バレー、吹奏楽', '個性豊かに頑張るところ', 'Beam✨','冷静にスコアとりながらのボックスからの声出し','rostermayu.jpg')">
+      <img src="rostermayu.jpg" alt="山田の写真">
+      <div class="player-name">安住茉優(あずみまゆ)</div>
+      <div class="player-meta">背番号：<br>学年：3年</div>
+    </div>
+<!-- ▼ 選手カード27 -->
+    <div class="player-card" onclick="openModal(
+      '齊藤瑠夏', '', '3年', 'MG/TR', '宮城県仙台第一高校', 'サッカー、卓球、フェンシング', 'なんでも言いやすい雰囲気があるところ', '挑戦','誰にも負けないボックスからの声掛け','rosterruka.jpg')">
+      <img src="rosterruka.jpg" alt="山田の写真">
+      <div class="player-name">齊藤瑠夏(さいとうるか)</div>
+      <div class="player-meta">背番号：<br>学年：3年</div>
+    </div>
+<!-- ▼ 選手カード28 -->
+    <div class="player-card" onclick="openModal(
+      '杉田桜乃', '', '2年', 'MG/TR', '', '', '', '','','rosterhanano.jpg')">
+      <img src="rosterhanano.jpg" alt="杉田桜乃の写真">
+      <div class="player-name">杉田桜乃(すぎたはなの)</div>
+      <div class="player-meta">背番号：<br>学年：2年</div>
+    </div>
+<!-- ▼ 選手カード29 -->
+    <div class="player-card" onclick="openModal(
+      '松橋渚風', '', '2年', 'MG/AS', '埼玉県淑徳与野高校', '剣道', '熱量が高い', '勢い','スコアと実況。始めて本戦でスコアやるので頑張りたいです！','rosternagi.jpg')">
+      <img src="rosternagi.jpg" alt="山田の写真">
+      <div class="player-name">松橋渚風(まつばしなぎか)</div>
+      <div class="player-meta">背番号：<br>学年：2年</div>
+    </div>
+<!-- ▼ 選手カード30 -->
+    <div class="player-card" onclick="openModal(
+      '清水優花', '', '1年', 'MG/AS', '北海道札幌西高校', '新体操 バスケ', '空気！', '先輩も同期もプレイヤーもマネもみんなかっこいい！！！','声の大きさには自信があります！','rosteryuuka.jpg')">
+      <img src="rosteryuuka.jpg" alt="山田の写真">
+      <div class="player-name">清水優花(しみずゆうか)</div>
+      <div class="player-meta">背番号：<br>学年：1年</div>
+    </div>
+<!-- ▼ 選手カード31 -->
+    <div class="player-card" onclick="openModal(
+      '中野伊織', '', '1年', 'MG/TR', '宮城県仙台第一高校', '硬式テニス、水泳', 'みんなラクロスが好きで一生懸命に練習していてかっこいいのに普段はおもしろいところ', '志士','シゴデキマネージャー働きます！まだ入ったばかりの1年生ですが、それを感じさせない選手のサポートをします💪','rosteriori.jpg')">
+      <img src="rosteriori.jpg" alt="山田の写真">
+      <div class="player-name">中野伊織(なかのいおり)</div>
+      <div class="player-meta">背番号：<br>学年：1年</div>
+    </div>
+<!-- ▼ 選手カード32 -->
+    <div class="player-card" onclick="openModal(
+      '升谷莉子', '', '1年', 'MG/TR', '広島県広島中等教育高校', 'バスケ', '1人に任せるのではなくみんなで背負って勝ちに向かっているところ', '情熱一直線','ボックスからの応援盛り上げの声','rosterriko.jpg')">
+      <img src="rosterriko.jpg" alt="山田の写真">
+      <div class="player-name">升谷莉子(ますたにりこ)</div>
+      <div class="player-meta">背番号：<br>学年：1年</div>
+    </div>
+<!-- ▼ 選手カード33 -->
+    <div class="player-card" onclick="openModal(
+      '丸井那湖帆', '', '1年', 'MG/AS', '静岡県浜松市立高校', 'テニス、水泳、バスケ、薙刀', 'プライベートと部活を分けれている人が多いところ。', 'ミミズ','1マネがもっとできること、やって欲しいことを客観的に見てどんなことがあるのか。','rosternakoho.jpg')">
+      <img src="rosternakoho.jpg" alt="山田の写真">
+      <div class="player-name">丸井那湖帆(まるいなこほ)</div>
+      <div class="player-meta">背番号：<br>学年：1年</div>
+    </div>
+<!-- ▼ 選手カード34 -->
+    <div class="player-card" onclick="openModal(
+      '三浦叶', '', '1年', 'MG/AS', '青森県青森東高校', 'なし', '面白さとラクロスになる対する真剣さの両方を兼ね備えているところ', '挑戦','実況の姿','rosterkanau.jpg')">
+      <img src="rosterkanau.jpg" alt="山田の写真">
+      <div class="player-name">三浦叶(みうらかなう)</div>
+      <div class="player-meta">背番号：<br>学年：1年</div>
+    </div>
+
+
+  <!-- ▼ モーダル -->
+<div id="modal" class="modal" onclick="closeModal()">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <span class="close-btn" onclick="closeModal()">×</span>
+    <img id="modal-photo" class="modal-photo" src="" alt="選手の写真">
+    <h2 id="modal-name">選手名</h2>
+    <p><strong>背番号：</strong><span id="modal-number"></span></p>
+    <p><strong>学年：</strong><span id="modal-grade"></span></p>
+    <p><strong>ポジション：</strong><span id="modal-position"></span></p>
+    <p><strong>出身高校：</strong><span id="modal-highschool"></span></p>
+    <p><strong>経験スポーツ：</strong><span id="modal-sport"></span></p>
+    <p><strong>25GAの好きなところ：</strong><span id="modal-play"></span></p>
+    
+    <!-- ↓ ここで改行を使って、GAを一言で＋ココを見て！を詰めて表示 -->
+    <p>
+      <strong>GAを一言で表すと？：</strong><span id="modal-player"></span><br>
+      <strong>ココを見て！：</strong><span id="modal-highlight"></span>
+    </p>
+  </div>
+</div>
+
+<!-- ▼ スクリプト -->
+<script>
+  function openModal(name, number, year, position, highschool, sports, goodpoint, word, skill, image) {
+    const modal = document.createElement('div');
+    modal.className = 'modal';
+    modal.innerHTML = `
+      <div class="modal-content">
+        <span class="close-btn" onclick="this.parentElement.parentElement.remove()">×</span>
+        <img class="modal-photo" src="${image}" alt="${name}">
+        <h2>${name}</h2>
+        <p>背番号：${number}</p>
+        <p>学年：${year}</p>
+        <p>ポジション：${position}</p>
+        <p>出身校：${highschool}</p>
+        <p>経験スポーツ：${sports}</p>
+        <p>25GAの好きなところ：${goodpoint}</p>
+        <p>GAを一言で表すと？：${word}</p>
+        <p>ココを見て！：${skill}</p>
+      </div>
+    `;
+    document.body.appendChild(modal);
+    modal.style.display = 'block';
+  }
+</script>
+</body>
+</html>
